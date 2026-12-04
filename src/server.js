@@ -1,10 +1,11 @@
 import express from 'express';
 import pino from 'pino-http';
 import cors from 'cors';
-import { getEnvVar } from './utils/getEnvVar.js';
+import utils from './utils/index.js';
 import contactsRouter from './routers/contactsRouter.js';
+import middlewares from './middlewares/index.js';
 
-const PORT = Number(getEnvVar('PORT', '3000'));
+const PORT = Number(utils.getEnvVar('PORT', '3000'));
 
 export const setupServer = () => {
   const app = express();
@@ -19,9 +20,9 @@ export const setupServer = () => {
   app.use(express.json());
   app.use('/api/contacts', contactsRouter);
 
-  app.use((_, res) => {
-    res.status(404).json({ message: 'Route not found' });
-  });
+  app.use(middlewares.notFoundHandler);
+
+  app.use(middlewares.errorHandler);
 
   app.listen(PORT, () => {
     console.log(`Server is running. Use our API on port: ${PORT}`);

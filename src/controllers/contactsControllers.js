@@ -1,6 +1,7 @@
+import createHttpError from 'http-errors';
 import services from '../services/contacts.js';
 
-const getAllContacts = async (req, res) => {
+const getAllContactsCtrl = async (req, res) => {
   const contacts = await services.getAllContacts();
 
   res.json({
@@ -10,15 +11,12 @@ const getAllContacts = async (req, res) => {
   });
 };
 
-const getOneContact = async (req, res) => {
+const getOneContactCtrl = async (req, res) => {
   const { id } = req.params;
   const contact = await services.getContactById(id);
 
   if (!contact) {
-    res.status(404).json({
-      message: 'Contact not found',
-    });
-    return;
+    throw createHttpError(404, 'Contact not found');
   }
 
   res.json({
@@ -28,4 +26,46 @@ const getOneContact = async (req, res) => {
   });
 };
 
-export default { getAllContacts, getOneContact };
+const createContactCtrl = async (req, res) => {
+  const contact = await services.createContact(req.body);
+
+  res.status(201).json({
+    status: 201,
+    massage: 'Successfully created a contact!',
+    data: contact,
+  });
+};
+
+const updateContactCtrl = async (req, res, next) => {
+  const { id } = req.params;
+  const contact = await services.updateContact(id, req.body);
+
+  if (!contact) {
+    next(createHttpError(404, 'Contact not found'));
+  }
+
+  res.status(200).json({
+    status: 200,
+    massage: 'Successfully patched a contact!',
+    data: contact,
+  });
+};
+
+const deleteContactCtrl = async (req, res, next) => {
+  const { id } = req.params;
+  const contact = await services.deleteContact(id);
+
+  if (!contact) {
+    throw createHttpError(404, 'Contact not found');
+  }
+
+  res.status(204).send();
+};
+
+export default {
+  getAllContactsCtrl,
+  getOneContactCtrl,
+  createContactCtrl,
+  updateContactCtrl,
+  deleteContactCtrl,
+};
