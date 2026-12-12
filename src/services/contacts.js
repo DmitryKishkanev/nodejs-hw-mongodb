@@ -1,4 +1,4 @@
-import Contact from '../validation/contact.js';
+import contactSchemas from '../validation/contact.js';
 
 const getAllContacts = async () => {
   const contacts = await Contact.find();
@@ -6,24 +6,30 @@ const getAllContacts = async () => {
 };
 
 const getContactById = async (contactId) => {
-  const contact = await Contact.findById(contactId);
+  const contact = await contactSchemas.Contact.findById(contactId);
   return contact;
 };
 
 const createContact = async (payload) => {
-  const contact = await Contact.create(payload);
+  const contact = await contactSchemas.Contact.create(payload);
   return contact;
 };
 
 const updateContact = async (contactId, payload) => {
-  const contact = await Contact.findByIdAndUpdate({ _id: contactId }, payload, {
-    new: true,
-  });
+  const contact = await contactSchemas.Contact.findByIdAndUpdate(
+    { _id: contactId },
+    payload,
+    {
+      new: true,
+    },
+  );
   return contact;
 };
 
 const deleteContact = async (contactId) => {
-  const contact = await Contact.findOneAndDelete({ _id: contactId });
+  const contact = await contactSchemas.Contact.findOneAndDelete({
+    _id: contactId,
+  });
 
   return contact;
 };

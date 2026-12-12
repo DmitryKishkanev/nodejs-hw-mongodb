@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose';
+import Joi from 'joi';
 
 const contactSchema = new Schema(
   {
@@ -31,6 +32,17 @@ const contactSchema = new Schema(
   { versionKey: false, timestamps: true },
 );
 
+const createConactSchema = Joi.object({
+  name: Joi.string().required(),
+  phoneNumber: Joi.string().required(),
+  email: Joi.string().required(),
+  isFavourite: Joi.string().required(),
+});
+
+const schemas = {
+  createConactSchema,
+};
+
 const Contact = model('contact', contactSchema);
 
-export default Contact;
+export default { Contact, schemas };
