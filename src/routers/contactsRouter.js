@@ -6,21 +6,21 @@ import contactSchemas from '../validation/contact.js';
 
 const contactsRouter = express.Router();
 
-contactsRouter.get(
+contactsRouter.get('/', utils.ctrlWrapper(ctrl.getAllContactsCtrl));
+
+contactsRouter.get('/:id', utils.ctrlWrapper(ctrl.getOneContactCtrl));
+
+contactsRouter.post(
   '/',
   middlewares.validateBody(contactSchemas.schemas.createConactSchema),
-  utils.ctrlWrapper(ctrl.getAllContactsCtrl),
+  utils.ctrlWrapper(ctrl.createContactCtrl),
 );
 
-contactsRouter.get(
+contactsRouter.patch(
   '/:id',
   middlewares.validateBody(contactSchemas.schemas.createConactSchema),
-  utils.ctrlWrapper(ctrl.getOneContactCtrl),
+  utils.ctrlWrapper(ctrl.updateContactCtrl),
 );
-
-contactsRouter.post('/', utils.ctrlWrapper(ctrl.createContactCtrl));
-
-contactsRouter.patch('/:id', utils.ctrlWrapper(ctrl.updateContactCtrl));
 
 contactsRouter.delete('/:id', utils.ctrlWrapper(ctrl.deleteContactCtrl));
 

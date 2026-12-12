@@ -1,7 +1,7 @@
 import contactSchemas from '../validation/contact.js';
 
 const getAllContacts = async () => {
-  const contacts = await Contact.find();
+  const contacts = await contactSchemas.Contact.find();
   return contacts;
 };
 
