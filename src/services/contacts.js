@@ -1,8 +1,32 @@
 import contactSchemas from '../validation/contact.js';
+import utils from '../utils/index.js';
+import SORT_ORDER from '../constants/index.js';
 
-const getAllContacts = async () => {
-  const contacts = await contactSchemas.Contact.find();
-  return contacts;
+const getAllContacts = async ({
+  page = 1,
+  perPage = 10,
+  sortOrder = SORT_ORDER.ASC,
+  sortBy = '_id',
+}) => {
+  const limit = perPage;
+  const skip = (page - 1) * perPage;
+
+  const contactsQuery = contactSchemas.Contact.find();
+  const contactsCount = await contactSchemas.Contact.find()
+    .merge(contactsQuery)
+    .countDocuments();
+
+  const contacts = await (await contactsQuery.skip(skip).limit(limit))
+    .sort({ [sortBy]: sortOrder })
+    .exec();
+
+  const paginationData = utils.calculatePaginationData(
+    contactsCount,
+    perPage,
+    page,
+  );
+
+  return { data: contacts, ...paginationData };
 };
 
 const getContactById = async (contactId) => {

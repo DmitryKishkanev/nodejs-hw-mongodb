@@ -1,8 +1,17 @@
 import createHttpError from 'http-errors';
 import services from '../services/contacts.js';
+import utils from '../utils/index.js';
 
 const getAllContactsCtrl = async (req, res) => {
-  const contacts = await services.getAllContacts();
+  const { page, perPage } = utils.parsePaginationParams(req.query);
+  const { sortBy, sortOrder } = utils.parseSortParams(req.query);
+
+  const contacts = await services.getAllContacts({
+    page,
+    perPage,
+    sortBy,
+    sortOrder,
+  });
 
   res.json({
     status: 200,

@@ -1,4 +1,13 @@
 import getEnvVar from './getEnvVar.js';
 import ctrlWrapper from './ctrlWrapper.js';
+import parsePaginationParams from './parsePaginationParams.js';
+import calculatePaginationData from './calculatePaginationData.js';
+import parseSortParams from './parseSortParams.js';
 
-export default { getEnvVar, ctrlWrapper };
+export default {
+  getEnvVar,
+  ctrlWrapper,
+  parsePaginationParams,
+  calculatePaginationData,
+  parseSortParams,
+};
