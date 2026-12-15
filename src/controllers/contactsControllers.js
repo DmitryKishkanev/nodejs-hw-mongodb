@@ -5,12 +5,14 @@ import utils from '../utils/index.js';
 const getAllContactsCtrl = async (req, res) => {
   const { page, perPage } = utils.parsePaginationParams(req.query);
   const { sortBy, sortOrder } = utils.parseSortParams(req.query);
+  const filter = utils.parseFilterParams(req.query);
 
   const contacts = await services.getAllContacts({
     page,
     perPage,
     sortBy,
     sortOrder,
+    filter,
   });
 
   res.json({
