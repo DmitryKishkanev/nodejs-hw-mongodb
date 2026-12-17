@@ -1,0 +1,14 @@
+import express from 'express';
+import utils from '../utils/index.js';
+import ctrl from '../controllers/authControllers.js';
+import middlewares from '../middlewares/index.js';
+import usersSchemas from '../validation/user.js';
+
+const authRouter = express.Router();
+
+//signup
+authRouter.post(
+  '/register',
+  middlewares.validateBody(usersSchemas.schemas.registerSchema),
+  utils.ctrlWrapper(ctrl.register),
+);
