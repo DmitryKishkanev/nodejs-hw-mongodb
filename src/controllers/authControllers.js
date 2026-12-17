@@ -1,3 +1,3 @@
-const register = async () => {};
+const register = async (req, res) => {};
 
 export default { register };
