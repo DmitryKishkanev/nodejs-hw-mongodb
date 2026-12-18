@@ -25,14 +25,26 @@ const userSchema = new Schema(
   { versionKey: false, timestamps: true },
 );
 
+userSchema.methods.toJSON = function () {
+  const obj = this.toObject();
+  delete obj.password;
+  return obj;
+};
+
 const registerSchema = Joi.object({
   name: Joi.string().required(),
   email: Joi.string().pattern(emailRegexp).required(),
   password: Joi.string().min(6).required(),
 });
 
+const loginUserSchema = Joi.object({
+  email: Joi.string().pattern(emailRegexp).required(),
+  password: Joi.string().required(),
+});
+
 const schemas = {
   registerSchema,
+  loginUserSchema,
 };
 
 const User = model('user', userSchema);

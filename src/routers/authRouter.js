@@ -12,3 +12,11 @@ authRouter.post(
   middlewares.validateBody(usersSchemas.schemas.registerSchema),
   utils.ctrlWrapper(ctrl.register),
 );
+
+authRouter.post(
+  '/login',
+  middlewares.validateBody(usersSchemas.schemas.loginUserSchema),
+  utils.ctrlWrapper(ctrl.loginUserController),
+);
+
+export default authRouter;
