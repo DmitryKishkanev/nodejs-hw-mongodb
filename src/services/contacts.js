@@ -1,8 +1,9 @@
 import contactSchemas from '../validation/contact.js';
 import utils from '../utils/index.js';
-import SORT_ORDER from '../constants/index.js';
+import { SORT_ORDER } from '../constants/index.js';
 
 const getAllContacts = async ({
+  userId,
   page = 1,
   perPage = 10,
   sortOrder = SORT_ORDER.ASC,
@@ -12,7 +13,7 @@ const getAllContacts = async ({
   const limit = perPage;
   const skip = (page - 1) * perPage;
 
-  const contactsQuery = contactSchemas.Contact.find();
+  const contactsQuery = contactSchemas.Contact.find({ userId });
 
   if (filter.contactType) {
     contactsQuery.where('contactType').equals(filter.contactType);
@@ -40,8 +41,11 @@ const getAllContacts = async ({
   return { data: contacts, ...paginationData };
 };
 
-const getContactById = async (contactId) => {
-  const contact = await contactSchemas.Contact.findById(contactId);
+const getContactById = async (contactId, userId) => {
+  const contact = await contactSchemas.Contact.findOne({
+    _id: contactId,
+    userId,
+  });
   return contact;
 };
 
@@ -50,9 +54,9 @@ const createContact = async (payload) => {
   return contact;
 };
 
-const updateContact = async (contactId, payload) => {
-  const contact = await contactSchemas.Contact.findByIdAndUpdate(
-    { _id: contactId },
+const updateContact = async (contactId, userId, payload) => {
+  const contact = await contactSchemas.Contact.findOneAndUpdate(
+    { _id: contactId, userId },
     payload,
     {
       new: true,
@@ -61,9 +65,10 @@ const updateContact = async (contactId, payload) => {
   return contact;
 };
 
-const deleteContact = async (contactId) => {
+const deleteContact = async (contactId, userId) => {
   const contact = await contactSchemas.Contact.findOneAndDelete({
     _id: contactId,
+    userId,
   });
 
   return contact;

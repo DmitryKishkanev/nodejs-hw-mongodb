@@ -13,10 +13,20 @@ authRouter.post(
   utils.ctrlWrapper(ctrl.register),
 );
 
+//login
 authRouter.post(
   '/login',
   middlewares.validateBody(usersSchemas.schemas.loginUserSchema),
   utils.ctrlWrapper(ctrl.loginUserController),
+);
+
+//logout
+authRouter.post('/logout', utils.ctrlWrapper(ctrl.logoutUserController));
+
+//refresh
+authRouter.post(
+  '/refresh',
+  utils.ctrlWrapper(ctrl.refreshUserSessionController),
 );
 
 export default authRouter;

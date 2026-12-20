@@ -28,20 +28,39 @@ const contactSchema = new Schema(
       enum: ['work', 'home', 'personal'],
       default: 'personal',
     },
+
+    userId: {
+      type: Schema.Types.ObjectId,
+      ref: 'user',
+      required: true,
+    },
   },
   { versionKey: false, timestamps: true },
 );
 
-const createConactSchema = Joi.object({
+const createContactSchema = Joi.object({
   name: Joi.string().min(3).max(20).required(),
   phoneNumber: Joi.string().min(3).max(20).required(),
-  email: Joi.string().min(3).max(20).required(),
+  email: Joi.string().email().min(3).max(20),
   isFavourite: Joi.boolean(),
-  contactType: Joi.string().min(3).max(20).required(),
+  contactType: Joi.string().valid('work', 'home', 'personal').required(),
 });
 
+const updateContactSchema = Joi.object({
+  name: Joi.string().min(3).max(20),
+  phoneNumber: Joi.string().min(3).max(20),
+  email: Joi.string().email().min(3).max(20),
+  isFavourite: Joi.boolean(),
+  contactType: Joi.string().valid('work', 'home', 'personal'),
+})
+  .min(1)
+  .messages({
+    'object.min': 'Body must have at least one field',
+  });
+
 const schemas = {
-  createConactSchema,
+  createContactSchema,
+  updateContactSchema,
 };
 
 const Contact = model('contact', contactSchema);

@@ -1,7 +1,7 @@
 import { Schema, model } from 'mongoose';
 import Joi from 'joi';
 
-const sessionSchema = new Schema(
+const sessionsSchema = new Schema(
   {
     userId: {
       type: Schema.Types.ObjectId,
@@ -31,6 +31,6 @@ const sessionSchema = new Schema(
   { versionKey: false, timestamps: true },
 );
 
-const Session = model('user', sessionSchema);
+const Sessions = model('session', sessionsSchema);
 
-export default Session;
+export default Sessions;
