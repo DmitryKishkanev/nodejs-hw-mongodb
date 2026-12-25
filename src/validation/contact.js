@@ -40,8 +40,21 @@ const createConactSchema = Joi.object({
   contactType: Joi.string().min(3).max(20).required(),
 });
 
+const updateContactSchema = Joi.object({
+  name: Joi.string().min(3).max(20),
+  phoneNumber: Joi.string().min(3).max(20),
+  email: Joi.string().email().min(3).max(20),
+  isFavourite: Joi.boolean(),
+  contactType: Joi.string().valid('work', 'home', 'personal'),
+})
+  .min(1)
+  .messages({
+    'object.min': 'Body must have at least one field',
+  });
+
 const schemas = {
   createConactSchema,
+  updateContactSchema,
 };
 
 const Contact = model('contact', contactSchema);
