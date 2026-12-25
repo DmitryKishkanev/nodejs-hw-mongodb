@@ -73,9 +73,19 @@ const refreshUserSessionController = async (req, res) => {
   });
 };
 
+const requestResetEmailController = async (req, res) => {
+  await services.requestResetToken(req.body.email);
+  res.json({
+    status: 200,
+    message: 'Reset password email has been successfully sent.',
+    data: {},
+  });
+};
+
 export default {
   register,
   loginUserController,
   logoutUserController,
   refreshUserSessionController,
+  requestResetEmailController,
 };

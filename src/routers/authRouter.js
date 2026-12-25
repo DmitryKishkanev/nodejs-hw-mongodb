@@ -29,4 +29,11 @@ authRouter.post(
   utils.ctrlWrapper(ctrl.refreshUserSessionController),
 );
 
+//reset-email
+authRouter.post(
+  '/send-reset-email',
+  middlewares.validateBody(usersSchemas.schemas.requestResetEmailSchema),
+  utils.ctrlWrapper(ctrl.requestResetEmailController),
+);
+
 export default authRouter;

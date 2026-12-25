@@ -1,9 +1,13 @@
+import jwt from 'jsonwebtoken';
 import { randomBytes } from 'crypto';
 import bcrypt from 'bcrypt';
 import createHttpError from 'http-errors';
 import { FIFTEEN_MINUTES, THIRTY_DAYS } from '../constants/index.js';
 import userModel from '../validation/user.js';
 import Sessions from '../validation/session.js';
+import { SMTP } from '../constants/index.js';
+import utils from '../utils/index.js';
+import getEnvVar from '../utils/getEnvVar.js';
 
 const registerUser = async (payload) => {
   const user = await userModel.User.findOne({
@@ -89,9 +93,44 @@ const refreshUsersSession = async ({ sessionId, refreshToken }) => {
   });
 };
 
+const requestResetToken = async (email) => {
+  const user = await userModel.User.findOne({ email });
+
+  if (!user) {
+    throw createHttpError(404, 'User not found');
+  }
+
+  const resetToken = jwt.sign(
+    {
+      sub: user._id,
+      email,
+    },
+
+    utils.getEnvVar(SMTP.JWT_SECRET),
+    {
+      expiresIn: '5m',
+    },
+  );
+
+  try {
+    await utils.sendEmail({
+      from: getEnvVar(SMTP.SMTP_FROM),
+      to: email,
+      subject: 'Reset your password',
+      html: `<p>Click <a href="${resetToken}">here</a> to reset your password!</p>`,
+    });
+  } catch (error) {
+    throw createHttpError(
+      500,
+      'Failed to send the email, please try again later.',
+    );
+  }
+};
+
 export default {
   registerUser,
   loginUser,
   logoutUser,
   refreshUsersSession,
+  requestResetToken,
 };

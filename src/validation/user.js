@@ -42,9 +42,14 @@ const loginUserSchema = Joi.object({
   password: Joi.string().required(),
 });
 
+const requestResetEmailSchema = Joi.object({
+  email: Joi.string().pattern(emailRegexp).required(),
+});
+
 const schemas = {
   registerSchema,
   loginUserSchema,
+  requestResetEmailSchema,
 };
 
 const User = model('user', userSchema);

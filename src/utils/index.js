@@ -4,6 +4,7 @@ import parsePaginationParams from './parsePaginationParams.js';
 import calculatePaginationData from './calculatePaginationData.js';
 import parseSortParams from './parseSortParams.js';
 import parseFilterParams from './parseFilterParams.js';
+import sendEmail from './sendMail.js';
 
 export default {
   getEnvVar,
@@ -12,4 +13,5 @@ export default {
   calculatePaginationData,
   parseSortParams,
   parseFilterParams,
+  sendEmail,
 };
